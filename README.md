@@ -40,6 +40,10 @@ The assistant works without an API key using portfolio content and public GitHub
 
 To enable conversational answers locally, add a newly generated Groq API key to `.env.local` as `GROQ_API_KEY`. The key is only used by the server-side API route; never expose it with a `NEXT_PUBLIC_` variable or commit `.env.local`.
 
+### Contact form
+
+The contact form sends messages through Resend. Add `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `CONTACT_EMAIL` to `.env.local` for local use. Verify the sender domain with Resend and use an allowed sender address for `RESEND_FROM_EMAIL`. These values are server-only; never expose them with `NEXT_PUBLIC_` variables or commit real credentials.
+
 ## 📁 Project Structure
 
 ```
@@ -73,9 +77,10 @@ All content is in `src/data/portfolio.ts`. Update the following exports:
 2. Import the repo in [Vercel](https://vercel.com).
 3. In the Vercel project, open **Settings → Environment Variables** and add `GROQ_API_KEY` with your Groq key. Select the environments where you want the assistant enabled (for example, Production).
 4. Optionally add `GROQ_MODEL` with the desired model; otherwise the app uses `openai/gpt-oss-120b`.
-5. Redeploy so the new environment variable is available to the server-side API route.
+5. To enable the contact form, add `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `CONTACT_EMAIL`. Verify the sender domain with Resend before using its address as `RESEND_FROM_EMAIL`.
+6. Redeploy so the environment variables are available to the server-side API routes.
 
-The Groq key must be configured in the hosting provider; pushing `.env.example` does not provide a key. If `GROQ_API_KEY` is not set in the deployed environment, the assistant continues to answer using local portfolio data.
+The Groq and Resend keys must be configured in the hosting provider; pushing `.env.example` does not provide credentials. If `GROQ_API_KEY` is not set, the assistant continues to answer using local portfolio data. If the Resend settings are missing, the contact form reports that it is unavailable instead of claiming the message was sent.
 
 ## 🧰 Tech Stack
 

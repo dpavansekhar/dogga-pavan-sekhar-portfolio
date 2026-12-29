@@ -22,15 +22,39 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       toast.error("Please fill all fields.");
       return;
     }
     setSending(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSending(false);
-    toast.success("Message sent! I'll get back to you soon.");
-    setForm({ name: "", email: "", message: "" });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result: unknown = await response.json();
+      const errorMessage =
+        typeof result === "object" &&
+        result !== null &&
+        "error" in result &&
+        typeof result.error === "string"
+          ? result.error
+          : "We couldn't send your message. Please try again.";
+
+      if (!response.ok) {
+        toast.error(errorMessage);
+        return;
+      }
+
+      toast.success("Message sent! I'll get back to you soon.");
+      setForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("Contact form submission failed.", error);
+      toast.error("We couldn't send your message. Please try again or email directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -128,31 +152,45 @@ export default function ContactSection() {
             <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 border border-white/5">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs text-white/40 mb-1.5">Your Name</label>
+                  <label htmlFor="contact-name" className="block text-xs text-white/40 mb-1.5">Your Name</label>
                   <input
+                    id="contact-name"
+                    name="name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="John Doe"
+                    maxLength={100}
+                    autoComplete="name"
+                    required
                     className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/80 text-sm placeholder-white/20 outline-none focus:border-indigo-500/40 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-white/40 mb-1.5">Email Address</label>
+                  <label htmlFor="contact-email" className="block text-xs text-white/40 mb-1.5">Email Address</label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="john@company.com"
+                    maxLength={254}
+                    autoComplete="email"
+                    required
                     className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/80 text-sm placeholder-white/20 outline-none focus:border-indigo-500/40 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-white/40 mb-1.5">Message</label>
+                  <label htmlFor="contact-message" className="block text-xs text-white/40 mb-1.5">Message</label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Hi Pavan, I'd love to discuss..."
+                    maxLength={5000}
+                    required
                     className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/80 text-sm placeholder-white/20 outline-none focus:border-indigo-500/40 transition-colors resize-none"
                   />
                 </div>
@@ -162,7 +200,10 @@ export default function ContactSection() {
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-500/25"
                 >
                   {sending ? (
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      Sending...
+                    </>
                   ) : (
                     <>
                       <Send size={14} />
