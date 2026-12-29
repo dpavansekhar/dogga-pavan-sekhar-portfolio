@@ -55,13 +55,12 @@ export default function AboutSection() {
             <div>
               <p className="text-white/60 leading-relaxed mb-4">
                 I&apos;m an <span className="text-white font-medium">AI & Machine Learning Engineer</span> with
-                a strong foundation in deep learning, NLP, and computer vision. Currently in my final year of
-                B.Tech in Computer Science Engineering (AI & ML) at Manav Rachna University with a CGPA of 9.07.
+                a strong foundation in deep learning, NLP, and computer vision. I completed my B.Tech in
+                Computer Science Engineering (AI & ML) at Manav Rachna University with a CGPA of 9.07.
               </p>
               <p className="text-white/60 leading-relaxed mb-4">
-                I&apos;ve completed <span className="text-white font-medium">5 industry internships</span> spanning
-                healthcare AI, NLP chatbots, medical imaging, and enterprise solutions engineering — giving me a
-                rare blend of research depth and production experience.
+                My previous roles span healthcare AI, NLP chatbots, medical imaging, research, and enterprise
+                solutions engineering, alongside independent projects.
               </p>
               <p className="text-white/60 leading-relaxed mb-8">
                 I&apos;m passionate about <span className="text-white font-medium">Generative AI, LLMs, and

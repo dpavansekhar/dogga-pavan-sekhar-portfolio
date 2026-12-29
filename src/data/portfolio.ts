@@ -6,6 +6,7 @@ export const personalInfo = {
   shortName: "Pavan",
   initials: "DPS",
   title: "AI Engineer",
+  employmentStatus: "Not currently employed",
   email: "doggapavansekhar@gmail.com",
   phone: "+91-79891 78201",
   location: "India",
@@ -14,7 +15,7 @@ export const personalInfo = {
   portfolio: "https://dogga-pavan-sekhar.vercel.app",
   tagline: "Building intelligent systems that matter.",
   summary:
-    "AI & ML engineer with hands-on experience across NLP, deep learning, computer vision, medical imaging, and enterprise solutions. I turn complex data and workflows into practical, measurable intelligent systems.",
+    "AI & ML graduate with project, research, and prior professional experience across NLP, deep learning, computer vision, medical imaging, and data engineering. I build practical intelligent systems from complex data and workflows.",
   typingRoles: [
     "AI Engineer",
     "Machine Learning Engineer",
@@ -364,6 +365,14 @@ export const education = [
 
 export const achievements = [
   {
+    title: "Research Poster – SocProS 2025",
+    description:
+      "Presented SugarScope, a machine-learning diabetes detection project, as a poster at the 13th International Conference on Soft Computing for Problem Solving (SocProS 2025) at IIT Roorkee.",
+    icon: "🧪",
+    color: "#38bdf8",
+    year: "2025",
+  },
+  {
     title: "1st Prize – GUNI SSRP Final Presentations",
     description:
       "Awarded 1st Prize during the research internship at Ganpat University for innovative AI research presentation and communication skills.",
@@ -391,6 +400,55 @@ export const achievements = [
 
 export const certifications = [
   {
+    title: "Data Processing Specialist",
+    issuer: "Aspiring Minds",
+    url: "https://www.myamcat.com/certificate/31958449/data-processing-specialist/211",
+    icon: "📊",
+    color: "#818cf8",
+  },
+  {
+    title: "Programming Foundations: Databases",
+    issuer: "LinkedIn",
+    url: "https://www.linkedin.com/learning/certificates/caadc4ddf7c05557837b9a8c3d1856d04f85a37989c750d42c4af67b9bb5792d",
+    icon: "🗄️",
+    color: "#38bdf8",
+  },
+  {
+    title: "Relational Databases Essential Training",
+    issuer: "LinkedIn",
+    url: "https://www.linkedin.com/learning/certificates/b9cb27f7343064012441202aa5024f889f4fc00829c3b351584ec3ab72445255",
+    icon: "🗄️",
+    color: "#38bdf8",
+  },
+  {
+    title: "Software Design: Developing Effective Requirements",
+    issuer: "LinkedIn",
+    url: "https://www.linkedin.com/learning/certificates/5aa07bea596ebe588c6a843b6a6da2ce178454122e57d48ed50b60bae627fb02",
+    icon: "🧩",
+    color: "#a78bfa",
+  },
+  {
+    title: "Software Design: Modeling with UML",
+    issuer: "LinkedIn",
+    url: "https://www.linkedin.com/learning/certificates/1be4257036ff00c14373321d794522ed53224b65629e6804e2f4771a84bd0982",
+    icon: "📐",
+    color: "#a78bfa",
+  },
+  {
+    title: "Simple Descriptive Statistics",
+    issuer: "Skillsoft",
+    url: "https://skillsoft.digitalbadges.skillsoft.com/b470267e-d136-47cf-8fe9-b4be639e7a72",
+    icon: "📈",
+    color: "#34d399",
+  },
+  {
+    title: "Fusion Friday: Brew Your Code",
+    issuer: "Coding Ninjas CUIET",
+    url: "https://certificate.givemycertificate.com/c/cbd9ce64-b3db-4c3c-9d3e-6db2b5365b9a",
+    icon: "💻",
+    color: "#fb923c",
+  },
+  {
     title: "Data Analysis with Python",
     issuer: "IBM",
     icon: "🐍",
@@ -399,10 +457,17 @@ export const certifications = [
   },
   {
     title: "Python Fundamentals",
-    issuer: "Infosys",
+    issuer: "Infosys Springboard",
     icon: "📘",
     color: "#38bdf8",
     verified: true,
+  },
+  {
+    title: "C Essential Training",
+    issuer: "LinkedIn",
+    url: "https://www.linkedin.com/learning/certificates/5d230bc829e3a9ced94c09197188a87e3aa2c5ba6e4cb7c17b94ae282b5dab2f",
+    icon: "💻",
+    color: "#38bdf8",
   },
   {
     title: "Neural Networks and Deep Learning",

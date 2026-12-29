@@ -3,12 +3,12 @@ import "./globals.css";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Dogga Pavan Sekhar | AI Engineer & ML Engineer",
+  title: "Dogga Pavan Sekhar | AI & ML Engineer",
   description:
-    "AI Engineer & Machine Learning Engineer specializing in Deep Learning, NLP, Computer Vision, and Generative AI. B.Tech CSE (AI & ML) from Manav Rachna University with CGPA 9.07.",
+    "AI & ML engineer and B.Tech CSE (AI & ML) graduate from Manav Rachna University. Explore projects in deep learning, NLP, computer vision, and medical imaging.",
   keywords: [
-    "AI Engineer",
-    "Machine Learning Engineer",
+    "AI & ML Engineer",
+    "Machine Learning",
     "Python Developer",
     "Deep Learning",
     "NLP",
@@ -23,15 +23,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://dogga-pavan-sekhar.vercel.app",
-    title: "Dogga Pavan Sekhar | AI Engineer",
+    title: "Dogga Pavan Sekhar | AI & ML Engineer",
     description:
-      "AI & ML Engineer specializing in Deep Learning, NLP, Computer Vision, and Generative AI.",
+      "AI & ML engineer and graduate building projects in Deep Learning, NLP, Computer Vision, and Generative AI.",
     siteName: "Pavan Sekhar Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dogga Pavan Sekhar | AI Engineer",
-    description: "AI & ML Engineer building intelligent systems.",
+    title: "Dogga Pavan Sekhar | AI & ML Engineer",
+    description: "AI & ML graduate building intelligent systems.",
   },
   robots: {
     index: true,

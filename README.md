@@ -36,7 +36,7 @@ npm start
 
 ### Portfolio assistant
 
-The assistant works without an API key using portfolio content and public GitHub profile/repository data. GitHub data is cached for six months before it is refreshed. LinkedIn blocks automated profile access, so the assistant links to LinkedIn rather than scraping it.
+The assistant works without an API key using portfolio content and public GitHub profile/repository data. GitHub data is cached for six months before it is refreshed. LinkedIn is not synced automatically; manually curated details are maintained in `src/data/portfolio.ts`. Keep the employment status and dated past roles there accurate as they change.
 
 To enable conversational answers locally, add a newly generated Groq API key to `.env.local` as `GROQ_API_KEY`. The key is only used by the server-side API route; never expose it with a `NEXT_PUBLIC_` variable or commit `.env.local`.
 

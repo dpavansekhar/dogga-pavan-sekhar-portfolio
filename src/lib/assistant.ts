@@ -36,6 +36,7 @@ export function createAssistantContext(
       profile: {
         name: personalInfo.name,
         title: personalInfo.title,
+        employmentStatus: personalInfo.employmentStatus,
         summary: personalInfo.summary,
         tagline: personalInfo.tagline,
         location: personalInfo.location,
@@ -91,6 +92,30 @@ export function isSimpleGreeting(question: string) {
   );
 }
 
+export function isCurrentEmploymentQuestion(question: string) {
+  const q = question.toLowerCase();
+  return /\b(?:current|currently|now|at present)\b.{0,30}\b(?:job|role|employment|employer|work(?:ing)?|employed)\b|\b(?:job|role|employment|employer|work(?:ing)?|employed)\b.{0,30}\b(?:current|currently|now|at present)\b|\b(?:unemployed|not working)\b|\b(?:is|are)\s+(?:he|pavan|you)\s+(?:working|employed)\b|\b(?:does|do)\s+(?:he|pavan|you)\s+(?:work|have a job)\b/.test(
+    q
+  );
+}
+
+export function isEmploymentQuestion(question: string) {
+  return (
+    isCurrentEmploymentQuestion(question) ||
+    /experience|work|job|career|company|intern/.test(question.toLowerCase())
+  );
+}
+
+export function isProfileSummaryQuestion(question: string) {
+  const q = question.toLowerCase();
+  return (
+    /\bwho is (?:pavan|he)\b|\babout (?:pavan|him|me)\b|\bsummary\b|\bbio\b|\bdescribe (?:pavan|him)\b/.test(
+      q
+    ) &&
+    !/experience|work|job|career|company|intern/.test(q)
+  );
+}
+
 export function createLocalAnswer(
   question: string,
   repositories: PublicRepository[],
@@ -112,21 +137,30 @@ export function createLocalAnswer(
     return `You can view or download Pavan's resume here: ${resumeUrl}`;
   }
 
-  if (
-    /\bwho is (?:pavan|he)\b|\babout (?:pavan|him|me)\b|\bsummary\b|\bbio\b|\bdescribe (?:pavan|him)\b/.test(
-      q
-    )
-  ) {
-    const githubBio = githubProfile?.bio ? ` His GitHub bio says: ${githubProfile.bio}` : "";
-    return `${personalInfo.name} is an ${personalInfo.title} with experience across machine learning, deep learning, NLP, computer vision, medical imaging, and enterprise solutions. He builds practical intelligent systems from complex data and workflows, and earned a 9.07 CGPA in his B.Tech in Computer Science and Engineering (AI & ML) at Manav Rachna University.${githubBio} Explore his work at ${personalInfo.portfolio}, browse ${personalInfo.github}, or view his resume at ${resumeUrl}.`;
+  if (isCurrentEmploymentQuestion(question)) {
+    return `Pavan is ${personalInfo.employmentStatus.toLowerCase()}. His listed roles are previous experience, not a current position.`;
+  }
+
+  if (isProfileSummaryQuestion(question)) {
+    return `${personalInfo.name} is an ${personalInfo.title} and a B.Tech CSE (AI & ML) graduate from Manav Rachna University, where he earned a 9.07 CGPA. His project work and prior professional experience span machine learning, deep learning, NLP, computer vision, and medical imaging. He is ${personalInfo.employmentStatus.toLowerCase()}. Explore his projects at ${personalInfo.portfolio} or view his resume at ${resumeUrl}.`;
   }
 
   if (/contact|email|phone|reach|connect/.test(q)) {
     return `You can contact Pavan at ${personalInfo.email} or ${personalInfo.phone}. His links: GitHub ${personalInfo.github} · LinkedIn ${personalInfo.linkedin}`;
   }
 
+  if (/experience|work|job|career|company|intern/.test(q)) {
+    const previousRoles = experience
+      .map(
+        (job) =>
+          `${job.role} at ${job.company} (${job.duration}): ${job.description}`
+      )
+      .join("\n\n");
+    return `Pavan is ${personalInfo.employmentStatus.toLowerCase()}. His previous roles include:\n${previousRoles}`;
+  }
+
   if (/linkedin/.test(q)) {
-    return `Pavan's LinkedIn profile is here: ${personalInfo.linkedin}. LinkedIn does not allow this site to automatically read profile details, so I can only answer from the information published on this portfolio.`;
+    return `Pavan's LinkedIn profile is here: ${personalInfo.linkedin}. This site does not sync LinkedIn automatically; profile details shown here are maintained from curated information.`;
   }
 
   if (/github|repos?\b|repositories\b|repository\b/.test(q)) {
@@ -160,15 +194,6 @@ export function createLocalAnswer(
       .join("\n\n");
   }
 
-  if (/experience|work|job|career|company|intern/.test(q)) {
-    return experience
-      .map(
-        (job) =>
-          `${job.role} at ${job.company} (${job.duration}): ${job.description}`
-      )
-      .join("\n\n");
-  }
-
   if (/skill|technology|tech stack|programming|language/.test(q)) {
     return skills
       .map(({ category, items }) => `${category}: ${items.map(({ name }) => name).join(", ")}`)
@@ -192,5 +217,5 @@ export function createLocalAnswer(
     return `Achievements:\n${awards.join("\n")}\n\nCertifications:\n${credentials.join("\n")}`;
   }
 
-  return `I can answer from Pavan's published profile, projects, skills, education, experience, and public GitHub repositories. Try asking about a project, his work experience, skills, education, GitHub, or resume. You can also view the resume here: ${resumeUrl}`;
+  return `I can answer from Pavan's profile, projects, skills, education, previous experience, and public GitHub repositories. Try asking about a project, his employment status, experience, skills, education, GitHub, or resume. You can also view the resume here: ${resumeUrl}`;
 }

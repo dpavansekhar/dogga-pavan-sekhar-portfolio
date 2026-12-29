@@ -57,7 +57,7 @@ export default function ContactSection() {
             <div>
               <p className="text-white/50 leading-relaxed mb-8">
                 Whether you have an opportunity, a project idea, or just want to connect — my inbox is
-                always open. I&apos;m actively looking for AI Engineer / ML Engineer roles.
+                always open. Feel free to reach out.
               </p>
 
               <div className="space-y-4">

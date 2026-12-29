@@ -91,7 +91,7 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-indigo-500/20 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-xs text-white/60 font-mono">
-                Available for opportunities
+                B.Tech CSE (AI & ML) Graduate
               </span>
             </div>
 
@@ -209,7 +209,7 @@ export default function HeroSection() {
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               className="absolute -bottom-4 -left-4 px-3 py-1.5 rounded-xl glass border border-indigo-500/20 text-xs text-indigo-400 font-mono"
             >
-              5+ Internships
+              5 Past Roles
             </motion.div>
           </div>
         </motion.div>

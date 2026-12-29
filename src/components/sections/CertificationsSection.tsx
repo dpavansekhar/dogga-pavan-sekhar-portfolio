@@ -66,9 +66,20 @@ export default function CertificationsSection() {
                     {cert.icon}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm font-semibold text-white leading-tight">
-                      {cert.title}
-                    </h3>
+                    {cert.url ? (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-semibold text-white leading-tight hover:text-indigo-300 transition-colors"
+                      >
+                        {cert.title}
+                      </a>
+                    ) : (
+                      <h3 className="text-sm font-semibold text-white leading-tight">
+                        {cert.title}
+                      </h3>
+                    )}
                     <p className="text-xs text-white/40 mt-1">Issued by {cert.issuer}</p>
                     {cert.verified && (
                       <div className="flex items-center gap-1 mt-2">

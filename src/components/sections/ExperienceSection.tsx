@@ -25,7 +25,7 @@ export default function ExperienceSection() {
               03 / Experience
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">
-              Work Experience
+              Previous Roles & Experience
             </h2>
             <div className="mt-3 h-px w-16 bg-gradient-to-r from-indigo-500 to-transparent" />
           </div>
