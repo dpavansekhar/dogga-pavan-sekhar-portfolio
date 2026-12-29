@@ -1,0 +1,17 @@
+.next/
+node_modules/
+.vercel/
+out/
+build/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+.env*
+!.env.example
+
+.DS_Store
+Thumbs.db
+*.pem
+
+.github/modernize/.runtime/
