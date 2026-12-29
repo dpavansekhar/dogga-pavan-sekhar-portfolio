@@ -139,34 +139,29 @@ export default function ProjectsSection() {
               ))}
             </AnimatePresence>
           </div>
-          {/* GitHub Stats Banner */}
-          <div className="mt-10 glass rounded-2xl p-6 border border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-sm font-semibold text-white mb-1">
-                🐙 View all 15 repositories on GitHub
-              </h3>
-              <p className="text-xs text-white/40">
-                Python · Jupyter Notebook · Machine Learning · Deep Learning
-              </p>
+          <div className="mt-10 glass rounded-2xl p-6 border border-white/5 flex flex-col md:flex-row items-center justify-between gap-5">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-400/15 flex items-center justify-center text-indigo-300">
+                <Github size={22} />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-white mb-1">
+                  Explore the code behind the projects
+                </h3>
+                <p className="text-xs text-white/50">
+                  Browse source code, research notebooks, and project demos.
+                </p>
+              </div>
             </div>
-            <div className="flex items-center gap-3 flex-wrap">
-              {/* Live GitHub stats images */}
-              <img
-                src="https://github-readme-stats.vercel.app/api/top-langs?username=dpavansekhar&show_icons=true&locale=en&layout=compact&theme=transparent&text_color=a0a0b0&title_color=818cf8&border_color=ffffff10"
-                alt="Top Languages"
-                className="rounded-lg h-20 object-cover"
-                loading="lazy"
-              />
-              <a
-                href="https://github.com/dpavansekhar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/8 border border-white/10 text-white/70 hover:text-white text-sm transition-all whitespace-nowrap"
-              >
-                <Github size={15} />
-                GitHub Profile
-              </a>
-            </div>
+            <a
+              href="https://github.com/dpavansekhar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-sm font-medium transition-all whitespace-nowrap"
+            >
+              GitHub Profile
+              <ExternalLink size={14} />
+            </a>
           </div>
       <AnimatePresence>
         {selected && (

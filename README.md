@@ -1,6 +1,6 @@
 # Dogga Pavan Sekhar — AI Engineer Portfolio
 
-A premium, production-ready personal portfolio website built with Next.js 15, Tailwind CSS, and Framer Motion.
+A premium, production-ready personal portfolio website built with Next.js 16, Tailwind CSS, and Framer Motion.
 
 ## ✨ Features
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://portfolio-dogga-pavan-sekhar.vercel.app",
+    url: "https://dogga-pavan-sekhar.vercel.app",
     title: "Dogga Pavan Sekhar | AI Engineer",
     description:
       "AI & ML Engineer specializing in Deep Learning, NLP, Computer Vision, and Generative AI.",
