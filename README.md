@@ -16,6 +16,7 @@ A premium, production-ready personal portfolio website built with Next.js 16, Ta
 - 📈 Reading progress bar
 - 🖱️ Cursor glow effect
 - 📱 Fully responsive & mobile-optimized
+- 🤖 Portfolio assistant with Groq AI and no-key local profile answers
 - ♿ Accessible (keyboard nav, ARIA, reduced motion)
 - 🔍 SEO-optimized with OpenGraph & Twitter Cards
 
@@ -32,6 +33,12 @@ npm run dev
 npm run build
 npm start
 ```
+
+### Portfolio assistant
+
+The assistant works without an API key using portfolio content and public GitHub profile/repository data. GitHub data is cached for six months before it is refreshed. LinkedIn blocks automated profile access, so the assistant links to LinkedIn rather than scraping it.
+
+To enable conversational answers locally, add a newly generated Groq API key to `.env.local` as `GROQ_API_KEY`. The key is only used by the server-side API route; never expose it with a `NEXT_PUBLIC_` variable or commit `.env.local`.
 
 ## 📁 Project Structure
 

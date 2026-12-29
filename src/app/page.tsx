@@ -16,6 +16,7 @@ import LoadingScreen from "@/components/ui/LoadingScreen";
 import ReadingProgress from "@/components/ui/ReadingProgress";
 import CursorGlow from "@/components/ui/CursorGlow";
 import CommandPalette from "@/components/ui/CommandPalette";
+import PortfolioAssistant from "@/components/ui/PortfolioAssistant";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -44,6 +45,7 @@ export default function Home() {
       <ReadingProgress />
       <CursorGlow />
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <PortfolioAssistant />
       <Navbar onCmdOpen={() => setCmdOpen(true)} />
       <main className="relative">
         <div className="fixed inset-0 grid-bg pointer-events-none z-0 opacity-50" />
