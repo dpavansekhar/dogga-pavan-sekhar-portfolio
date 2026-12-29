@@ -69,10 +69,13 @@ All content is in `src/data/portfolio.ts`. Update the following exports:
 
 ## 📦 Deployment (Vercel)
 
-1. Push to GitHub
-2. Import repo in [Vercel](https://vercel.com)
-3. Set environment variables from `.env.example`
-4. Deploy
+1. Push the project to GitHub. Commit `.env.example` as the variable-name reference, but never commit `.env.local` or a real API key.
+2. Import the repo in [Vercel](https://vercel.com).
+3. In the Vercel project, open **Settings → Environment Variables** and add `GROQ_API_KEY` with your Groq key. Select the environments where you want the assistant enabled (for example, Production).
+4. Optionally add `GROQ_MODEL` with the desired model; otherwise the app uses `openai/gpt-oss-120b`.
+5. Redeploy so the new environment variable is available to the server-side API route.
+
+The Groq key must be configured in the hosting provider; pushing `.env.example` does not provide a key. If `GROQ_API_KEY` is not set in the deployed environment, the assistant continues to answer using local portfolio data.
 
 ## 🧰 Tech Stack
 
